@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Catch-all default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Shop Portal rules
+    match /shops/{walletToken} {
+      allow read: if isValidId(walletToken);
+      allow create, update: if isValidId(walletToken) && isValidShop(request.resource.data);
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 5 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidShop(shop) {
+      return shop.keys().hasAll(['id', 'shopName', 'ownerName', 'mobileNumber', 'walletBalance', 'walletToken', 'createdAt', 'lastUpdatedTime'])
+        && shop.id is string && shop.id.size() <= 64
+        && shop.shopName is string && shop.shopName.size() <= 128
+        && shop.ownerName is string && shop.ownerName.size() <= 128
+        && shop.mobileNumber is string && shop.mobileNumber.size() <= 32
+        && (shop.walletBalance is int || shop.walletBalance is float)
+        && shop.walletToken is string && shop.walletToken.size() <= 64
+        && shop.createdAt is string
+        && shop.lastUpdatedTime is string;
+    }
+  }
+}

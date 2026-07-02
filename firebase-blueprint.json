@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "shop": {
+      "collection": "shops",
+      "fields": {
+        "id": { "type": "string", "required": true },
+        "shopName": { "type": "string", "required": true },
+        "ownerName": { "type": "string", "required": true },
+        "mobileNumber": { "type": "string", "required": true },
+        "walletBalance": { "type": "number", "required": true },
+        "walletToken": { "type": "string", "required": true },
+        "createdAt": { "type": "string", "required": true },
+        "lastRechargeAmount": { "type": "number", "required": false },
+        "lastRechargeTime": { "type": "string", "required": false },
+        "lastTransaction": { "type": "object", "required": false },
+        "todayOrdersAmount": { "type": "number", "required": false },
+        "todayCupsCount": { "type": "number", "required": false },
+        "lastUpdatedTime": { "type": "string", "required": true }
+      }
+    }
+  }
+}

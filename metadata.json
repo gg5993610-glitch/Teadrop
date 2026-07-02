@@ -1,0 +1,6 @@
+{
+  "name": "TeaDrop Wallet",
+  "description": "Premium customer wallet and shop management system for tea supply businesses, featuring QR order processing, low balance alerts, and analytics.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
